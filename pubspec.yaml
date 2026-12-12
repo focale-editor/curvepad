@@ -1,0 +1,42 @@
+name: curvepad
+description: An interactive Flutter curve editor with draggable points, keyboard controls, precise coordinates and smooth tone curves.
+version: 0.1.0
+homepage: https://github.com/focale-editor/curvepad
+repository: https://github.com/focale-editor/curvepad
+
+topics:
+  - curve
+  - editor
+  - interpolation
+  - widgets
+  - image-processing
+
+screenshots:
+  - description: 'CurvePad package illustration. An editable arch and two control handles.'
+    path: screenshots/overview.png
+  - description: 'An S curve with four control points, tonal scales and numeric levels.'
+    path: screenshots/example.png
+
+environment:
+  sdk: '>=3.13.0 <4.0.0'
+  flutter: '>=3.47.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  equatable: ^3.0.0
+  material_ui: ^1.13.0
+  meta: ^1.19.0
+
+dev_dependencies:
+  checks: ^0.4.0
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  release: ^0.2.0
+
+release:
+  changelog:
+    header: '# 📰 CurvePad changelog'
+    defaultIgnoredTypes: ['test']
+    defaultIgnoredScopes: ['repo', 'docs', 'version', 'deps', 'tools']

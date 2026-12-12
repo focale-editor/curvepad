@@ -1,0 +1,2 @@
+# 📰 CurvePad changelog
+
