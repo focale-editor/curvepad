@@ -4,31 +4,35 @@
 
 # CurvePad
 
-CurvePad edits a tone curve in Flutter. Start with `CurveEditor` for monotone cubic interpolation, or supply your own evaluation and editing callbacks to `PointCurveEditor`.
+CurvePad is a tone curve editor for Flutter, like the Curves adjustment of photo editors. Users click the graph to add points, drag them to reshape the curve and type exact input and output levels.
+
+`CurveEditor` edits the `ToneCurve` model, which interpolates with monotone cubic splines and can be sampled into a lookup table for your renderer. If your application has its own curve model, `PointCurveEditor` offers the same interface, driven by your callbacks.
 
 ![An S curve with four control points, tonal scales and numeric levels.](screenshots/example.png)
 
 ## Supported features
 
-- Pointer insertion, dragging and secondary-click removal with fixed endpoint inputs.
-- A keyboard-accessible point selector and numeric input and output coordinates.
-- Monotone cubic interpolation, immutable updates and 256-entry floating lookup tables.
-- Optional tonal axes, a reference diagonal, custom accents and localized control labels.
+- Points added by clicking, moved by dragging and removed with a secondary click. Endpoints only move vertically.
+- A keyboard-accessible point selector and numeric fields for precise input and output levels.
+- Monotone cubic interpolation, which never overshoots between points, and 256-entry floating-point lookup tables.
+- Optional tonal axes, a reference diagonal, custom accent colors and localized labels.
 
-## Getting started
+## Installation
+
+Add CurvePad to a Flutter project, together with `material_ui`, which provides the widgets used below:
 
 ```sh
 flutter pub add curvepad material_ui
 ```
 
+## Usage
+
+Keep the curve in a `State` object and pass the updated value back from `onChanged`:
+
 ```dart
 import 'package:curvepad/curvepad.dart';
 import 'package:material_ui/material_ui.dart';
-```
 
-In a stateful widget, place the following members in the `State` class. The example uses a `MaterialApp` and a `Scaffold`.
-
-```dart
 ToneCurve curve = ToneCurve.identity;
 
 @override
@@ -39,11 +43,16 @@ Widget build(BuildContext context) => CurveEditor(
 );
 ```
 
-See the [usage guide](docs/usage.md) for details and limits.
+`onChanged` fires during a drag, for live previews. `onChangeEnd` fires once at the end of a gesture or a typed edit, which is the right place to record an undo step. Call `curve.toLut()` to get 256 samples for your pixel pipeline.
 
-## Example
+## More documentation
 
-Run the [example](example/lib/main.dart) from a local checkout.
+- [Usage guide](docs/usage.md): coordinates, editing gestures, custom curve models and sampling.
+- [API reference](https://pub.dev/documentation/curvepad/latest/)
+
+## Example and development
+
+The [example](example/lib/main.dart) edits an S curve and can reset it. Run it from a local checkout:
 
 ```sh
 cd example
